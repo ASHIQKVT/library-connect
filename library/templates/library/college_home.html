@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="p-5 mb-5 rounded-3 text-center shadow-lg"
+     style="background-image: url('{% static 'library/images/college.png' %}'); background-size: cover; background-position: center; color: white; padding: 100px 0;">
+    <div class="container-fluid py-5">
+        <h1 class="display-4 fw-bold">MISBAHUL HUDA EXCELENT ACADEMY</h1>
+        <p class="fs-4">അറിവിൻ്റെയും മികവിൻ്റെയും ലോകത്തേക്ക്.</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-10 text-center">
+            <div class="card p-4 shadow border-primary bg-light">
+                <h3 class="text-success mb-3">ലൈബ്രറി മാനേജ്മെൻ്റ് സിസ്റ്റം</h3>
+                <p class="text-muted">പുസ്തകങ്ങൾ തിരയുവാനും, മറ്റ് ലൈബ്രറി സേവനങ്ങൾക്കുമായി താഴെ ക്ലിക്ക് ചെയ്യുക.</p>
+                <a href="{% url 'book_list' %}" class="btn btn-primary btn-lg mt-2">
+                    <i class="fas fa-book-open me-2"></i> ലൈബ്രറിയിലേക്ക് പ്രവേശിക്കുക
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-5">
+
+    <div class="row">
+        <div class="col-md-12">
+            <h2 class="border-bottom pb-2 mb-4">ഞങ്ങളെക്കുറിച്ച്</h2>
+            <div class="p-4 bg-white rounded shadow-sm">
+                <p class="fs-5 text-dark">
+                    ഞങ്ങളുടെ കോളേജ്, ഗുണമേന്മയുള്ള വിദ്യാഭ്യാസം നൽകുന്നതിൽ മുൻപന്തിയിലാണ്. 
+                    മികച്ച അദ്ധ്യാപകരും അത്യാധുനിക സൗകര്യങ്ങളുമുള്ള ഒരു ക്യാമ്പസാണ് ഞങ്ങളുടേത്.
+                </p>
+                
+                <div class="mt-4 p-3 border-start border-4 border-primary bg-light">
+                    <h4 class="fw-bold">MHS EXCELLENT ACADEMY</h4>
+                    <p class="mb-0">MANGATTUPULAM</p>
+                    <p class="mb-0">MALAPPURAM, 676504</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

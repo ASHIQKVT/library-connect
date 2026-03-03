@@ -1,0 +1,31 @@
+{% extends 'base.html' %} 
+
+{% block title %}പുതിയ അക്കൗണ്ട് രജിസ്റ്റർ ചെയ്യുക{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2 class="mb-4">പുതിയ അംഗത്വം</h2>
+        
+        <form method="post">
+            {% csrf_token %} {% for field in form %}
+            <div class="mb-3">
+                <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}:</label>
+                {{ field }} 
+                {% if field.errors %}
+                    {% for error in field.errors %}
+                        <p class="text-danger small">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary">രജിസ്റ്റർ ചെയ്യുക</button>
+        </form>
+        
+        <p class="mt-3">
+            ഇതിനകം അംഗമാണോ? <a href="{% url 'login' %}">ലോഗിൻ ചെയ്യുക</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

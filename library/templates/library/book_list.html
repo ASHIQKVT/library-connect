@@ -1,0 +1,60 @@
+{% extends 'base.html' %} 
+
+{% block title %}പുസ്തകങ്ങളുടെ പട്ടിക{% endblock %}
+
+{% block content %} 
+
+    <h1 class="mb-4">ലൈബ്രറിയിലെ പുസ്തകങ്ങൾ</h1> <form method="GET" action="{% url 'book_list' %}" class="input-group mb-3">
+        <input type="text" name="q" placeholder="പുസ്തകത്തിൻ്റെ പേര്, രചയിതാവ്, ISBN എന്നിവയിൽ തിരയുക..." 
+               value="{{ query|default:'' }}" class="form-control">
+        <button type="submit" class="btn btn-primary">തിരയുക</button>
+        {% if query %}
+            <a href="{% url 'book_list' %}" class="btn btn-secondary ms-2">എല്ലാം കാണുക</a>
+        {% endif %}
+    </form>
+    
+    {% if books %}
+        <table class="table table-striped table-hover border">
+            <thead class="table-dark">
+                <tr>
+                    <th>പുസ്തകത്തിൻ്റെ പേര്</th>
+                    <th>രചയിതാവ്</th>
+                    <th>ISBN നമ്പർ</th>
+                    <th>ലഭ്യമായ എണ്ണം</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td><a href="{% url 'book_detail' book.id %}">{{ book.title }}</a></td>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.author }}</td>
+                    <td>{{ book.isbn }}</td>
+                    <td>{{ book.available_copies }}</td>
+                    
+                    <td>
+                        {% if request.user.is_authenticated %}
+                            {% if book.is_issued_to_current_user %}
+                                <a href="{% url 'return_book' book.id %}" class="btn btn-sm btn-warning">Return</a>
+                            {% else %}
+                                {% if book.available_copies > 0 %}
+                                    <a href="{% url 'issue_book' book.id %}" class="btn btn-sm btn-success me-2">Issue</a>
+                                {% else %}
+                                    <span class="badge bg-danger">Out of Stock</span>
+                                {% endif %}
+                            {% endif %}
+                        {% else %}
+                            <span class="text-muted">ലോഗിൻ ചെയ്യുക</span>
+                        {% endif %}
+                    </td>
+                    
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="alert alert-info">ലൈബ്രറിയിൽ നിലവിൽ പുസ്തകങ്ങൾ ഒന്നും ലഭ്യമല്ല. {% if query %}തിരഞ്ഞ കീവേർഡിന് ഫലം ലഭ്യമല്ല.{% endif %}</p>
+    {% endif %}
+
+{% endblock %}

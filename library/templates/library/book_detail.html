@@ -1,0 +1,49 @@
+{% extends 'base.html' %} 
+
+{% block title %}വിശദാംശങ്ങൾ: {{ book.title }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">{{ book.title }}</h2>
+    <h5 class="text-muted">രചയിതാവ്: {{ book.author }}</h5>
+
+    <hr>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <p><strong>ISBN നമ്പർ:</strong> {{ book.isbn }}</p>
+            <p><strong>പ്രസിദ്ധീകരിച്ച വർഷം:</strong> {{ book.publication_year }}</p>
+            <p><strong>ആകെ കോപ്പികൾ:</strong> {{ book.total_copies }}</p>
+            <p class="lead"><strong>ലഭ്യമായ എണ്ണം:</strong> <span class="badge bg-success">{{ book.available_copies }}</span></p>
+        </div>
+    </div>
+    
+    <h4 class="mt-5">നിലവിൽ ഇഷ്യൂ ചെയ്തവ (തിരികെ നൽകാത്തവ)</h4>
+    {% if issued_records %}
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>എടുത്ത യൂസർ</th>
+                    <th>എടുത്ത തീയതി</th>
+                    <th>തിരികെ നൽകേണ്ട തീയതി</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for issue in issued_records %}
+                <tr>
+                    <td>{{ issue.issued_to.username }}</td>
+                    <td>{{ issue.issue_date|date:"Y/m/d" }}</td>
+                    <td>{{ issue.due_date|date:"Y/m/d" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="text-success">ഈ പുസ്തകം നിലവിൽ ആരും എടുത്തിട്ടില്ല.</p>
+    {% endif %}
+
+    <p class="mt-4">
+        <a href="{% url 'book_list' %}" class="btn btn-secondary">← തിരികെ പോകുക</a>
+    </p>
+</div>
+{% endblock %}

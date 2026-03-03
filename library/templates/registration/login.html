@@ -1,0 +1,35 @@
+{% extends 'base.html' %} 
+
+{% block title %}ലോഗിൻ ചെയ്യുക{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <h2 class="mb-4">ലോഗിൻ</h2>
+        
+        {% if form.errors %}
+            <div class="alert alert-danger">
+                നിങ്ങളുടെ യൂസർനെയിമും പാസ്‌വേർഡും ശരിയല്ല. വീണ്ടും ശ്രമിക്കുക.
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %} <div class="mb-3">
+                <label for="{{ form.username.id_for_label }}" class="form-label">യൂസർ നെയിം:</label>
+                {{ form.username }} 
+            </div>
+
+            <div class="mb-3">
+                <label for="{{ form.password.id_for_label }}" class="form-label">പാസ്‌വേർഡ്:</label>
+                {{ form.password }}
+            </div>
+            
+            <button type="submit" class="btn btn-primary">ലോഗിൻ</button>
+        </form>
+        
+        <p class="mt-3">
+            അംഗത്വമില്ലേ? <a href="{% url 'register' %}">ഇവിടെ രജിസ്റ്റർ ചെയ്യുക</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
